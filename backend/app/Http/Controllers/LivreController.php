@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreLivreRequest;
 use App\Http\Resources\LivreResource;
 use App\Services\LivreService;
+use App\Http\Requests\UpdateLivreRequest;
 
 class LivreController extends Controller
 {
@@ -32,4 +33,17 @@ class LivreController extends Controller
 
         return (new LivreResource($livre))->response()->setStatusCode(201);
     }
+   
+    public function update(UpdateLivreRequest $request, int $id)
+  {
+     $livre = $this->service->find($id);
+
+    if (!$livre) {
+        return response()->json(['message' => 'Livre non trouvé'], 404);
+    }
+
+    $livre = $this->service->update($livre, $request->validated());
+
+    return new LivreResource($livre);
+}
 }

@@ -20,4 +20,10 @@ class LivreService
     {
         return Livre::create($data);
     }
+    public function update(Livre $livre, array $data): Livre
+    {
+        $livre->update($data);
+
+         return $livre;
+    }
 }

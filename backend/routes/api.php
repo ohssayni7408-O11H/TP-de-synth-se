@@ -9,4 +9,4 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::apiResource('livres', LivreController::class)->only(['index', 'show', 'store']);
+Route::apiResource('livres', LivreController::class)->only(['index', 'show', 'store', 'update']);
