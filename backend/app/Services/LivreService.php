@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Livre;
+
+class LivreService
+{
+    public function all()
+    {
+        return Livre::all();
+    }
+
+    public function find(int $id): ?Livre
+    {
+        return Livre::find($id);
+    }
+
+    public function create(array $data): Livre
+    {
+        return Livre::create($data);
+    }
+}
