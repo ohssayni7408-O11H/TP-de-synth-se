@@ -35,7 +35,7 @@ class LivreController extends Controller
     }
    
     public function update(UpdateLivreRequest $request, int $id)
-  {
+    {
      $livre = $this->service->find($id);
 
     if (!$livre) {
@@ -45,5 +45,18 @@ class LivreController extends Controller
     $livre = $this->service->update($livre, $request->validated());
 
     return new LivreResource($livre);
-}
+    }
+    
+    public function destroy(int $id)
+    {
+      $livre = $this->service->find($id);
+
+      if (!$livre) {
+        return response()->json(['message' => 'Livre non trouvé'], 404);
+       }
+
+       $this->service->delete($livre);
+
+        return response()->noContent();
+    }
 }
