@@ -26,4 +26,8 @@ class LivreService
 
          return $livre;
     }
+    public function delete(Livre $livre): void
+    {
+        $livre->delete();
+    }
 }
